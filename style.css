@@ -378,191 +378,67 @@ footer p {
    12. PRINT / SAVE AS PDF STYLES
    ========================================= */
 @media print {
+  /* 1. Page Setup: Minimize margins */
   @page {
-    size: A4;
-    margin: 14mm 15mm;
+    size: A4 portrait; /* or 'letter portrait' */
+    margin: 0.4in 0.4in;
   }
 
+  /* 2. Reset colors & backgrounds for ink/toner efficiency */
   * {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  body {
-    background: #fff;
-    color: #000;
-    font-size: 11pt;
-    line-height: 1.45;
-  }
-
-  /* Hide web-only navigation, action buttons, and footer */
-  nav,
-  .actions,
-  footer {
-    display: none !important;
-  }
-
-  .wrap {
-    max-width: 100%;
-    padding: 0;
-  }
-
-  /* Convert dark gradient header to clean white executive banner */
-  header {
-    background: #fff !important;
-    color: var(--navy) !important;
-    padding: 0 0 14px;
-    border-bottom: 2px solid var(--navy);
-    margin-bottom: 16px;
-  }
-
-  .profile-section {
-    gap: 20px;
-  }
-
-  .profile-photo {
-    width: 110px;
-    height: 135px;
-    border: 1px solid var(--line);
-  }
-
-  .eyebrow {
-    color: var(--blue);
-  }
-
-  h1 {
-    font-size: 24pt;
-    color: var(--navy);
-    margin: 4px 0;
-  }
-
-  header h2 {
-    font-size: 12pt;
-    color: #2c3e50;
-    margin: 0 0 8px;
-  }
-
-  .intro {
-    color: #222;
-    font-size: 10.5pt;
-    max-width: 100%;
-  }
-
-  /* Clean flat cards with no shadows */
-  main {
-    padding: 0;
-  }
-
-  section {
-    box-shadow: none;
-    border: 1px solid #d0d9e0;
-    border-radius: 6px;
-    padding: 14px 16px;
-    margin: 0 0 12px;
-  }
-
-  h3 {
-    font-size: 13pt;
-    margin: 0 0 10px;
-    border-bottom: 1px solid #e5ecf1;
-    padding-bottom: 4px;
-  }
-
-  /* Keep individual blocks together across page breaks */
-  .role,
-  .metric,
-  .edu-item,
-  .cert-item,
-  .callout {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .metric {
-    border: 1px solid #d0d9e0;
-    padding: 10px 12px;
-  }
-
-  .metric strong {
-    font-size: 14pt;
-  }
-
-  .chip {
-    border: 1px solid #c5d5df;
-    padding: 3px 8px;
-    font-size: 9pt;
-  }
-
-  a {
-    color: var(--navy);
-    text-decoration: none;
-  }
-}
-
-
-/* Print / Save as PDF Button */
-.btn-print {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 20px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  font-family: inherit;
-  color: #ffffff;
-  background-color: #1e3a8a;
-  border: 1px solid #1e3a8a;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.1s ease;
-}
-
-.btn-print:hover {
-  background-color: #172554;
-  border-color: #172554;
-}
-
-.btn-print:active {
-  transform: translateY(1px);
-}
-
-/* Clean PDF / Print Layout */
-@media print {
-  /* Hide navigation, buttons, and footer in PDF */
-  nav,
-  .navbar,
-  .hero-actions,
-  .btn,
-  .btn-print,
-  footer {
-    display: none !important;
-  }
-
-  /* Reset background and margins for crisp A4/Letter output */
-  body {
-    background: #ffffff !important;
-    color: #111827 !important;
-    font-size: 11pt;
-    line-height: 1.45;
-    margin: 0;
-    padding: 0;
-  }
-
-  /* Prevent cards and timeline items from splitting mid-box across pages */
-  section,
-  .card,
-  .impact-card,
-  .timeline-item,
-  .project-card {
-    break-inside: avoid;
-    page-break-inside: avoid;
+    background: transparent !important;
+    color: #000 !important;
     box-shadow: none !important;
-    border-color: #d1d5db !important;
+    text-shadow: none !important;
   }
 
-  /* Ensure links look clean on paper/PDF */
+  body {
+    font-size: 10pt !important;
+    line-height: 1.3 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  /* 3. Hide non-printable web elements */
+  nav, header nav, footer, button, .btn, .no-print, 
+  .social-links, .theme-toggle, iframe, video {
+    display: none !important;
+  }
+
+  /* 4. Compress containers, cards, and grids */
+  section, .section, .container, .card, main {
+    padding: 4px 0 !important;
+    margin: 0 0 8px 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    border: none !important;
+  }
+
+  /* Flatten multi-column grids if they waste vertical space, or keep 2-col compact */
+  .grid, .row {
+    display: block !important;
+  }
+
+  /* 5. Compact Headings & Lists */
+  h1 { font-size: 16pt !important; margin: 0 0 4px 0 !important; }
+  h2 { font-size: 12pt !important; margin: 8px 0 4px 0 !important; border-bottom: 1px solid #333; }
+  h3 { font-size: 10.5pt !important; margin: 4px 0 2px 0 !important; }
+  p, li { margin: 0 0 3px 0 !important; }
+  ul, ol { padding-left: 16px !important; margin: 2px 0 !important; }
+
+  /* 6. Smart Page Breaks: Prevent awkward splits */
+  h1, h2, h3, h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .job-item, .project-item, .education-item, tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* 7. Clean up links (optional: show URL next to external links) */
   a {
-    color: #111827 !important;
     text-decoration: none !important;
   }
 }
