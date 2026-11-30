@@ -515,3 +515,196 @@
   </script>
 </body>
 </html>
+
+
+
+
+
+
+
+  <!-- =========================================
+       14. Some Print Changes
+       ========================================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ravikumar S Mysore | Portfolio & Content</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    h1 { color: var(--accent); margin-top: 0; }
+    h3 { color: var(--text); margin-top: 0; }
+    .guestbook-box {
+      display: flex;
+      gap: 10px;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    input {
+      flex: 1;
+      min-width: 200px;
+      padding: 0.75rem;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: white;
+    }
+    button {
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      border: none;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { opacity: 0.9; }
+    .print-btn {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      margin-top: 1rem;
+    }
+    .status { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+
+    /* =========================================
+       PRINT STYLES: Hides visitor log & buttons
+       ========================================= */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0;
+      }
+      .card {
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        border: 1px solid #cccccc;
+      }
+      h1, a {
+        color: #000000 !important;
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- MAIN CONTENT (THIS WILL PRINT) -->
+    <div class="card">
+      <h1>Welcome to Ravikumar S Mysore's Page</h1>
+      <p>
+        Explore my projects, repositories, and technical work hosted on GitHub.
+      </p>
+      <p>
+        <a href="https://github.com/sravikumarmysore-svg/Ravikumar_S_Mysore" style="color: #38bdf8;">
+          View Repository on GitHub &rarr;
+        </a>
+      </p>
+      <!-- Optional Print Button (Hidden when printed) -->
+      <button class="print-btn no-print" onclick="window.print()">Print Content</button>
+    </div>
+
+    <!-- VISITOR LOG SECTION (HIDDEN WHEN PRINTED via 'no-print' class) -->
+    <div class="card no-print">
+      <h3>Sign the Visitor Log</h3>
+      <p style="color: var(--muted); font-size: 0.95rem;">
+        Want to let me know who stopped by? Leave your name or organization below:
+      </p>
+      <div class="guestbook-box">
+        <input type="text" id="visitorName" placeholder="Your Name / Company (Optional)" />
+        <button onclick="sendVisitData(true)">Check In</button>
+      </div>
+      <div id="statusMsg" class="status"></div>
+    </div>
+  </div>
+
+  <script>
+    const TRACKER_ENDPOINT = "YOUR_GOOGLE_APPS_SCRIPT_URL";
+    let cachedGeo = { location: "Unknown", ip: "Unknown" };
+
+    async function getGeoInfo() {
+      try {
+        const res = await fetch("https://ipapi.co/json/");
+        const data = await res.json();
+        cachedGeo = {
+          location: `${data.city || "Unknown City"}, ${data.region || ""}, ${data.country_name || "Unknown Country"}`,
+          ip: data.ip || "Unknown"
+        };
+      } catch (err) {
+        console.warn("Geo lookup blocked.");
+      }
+    }
+
+    async function sendVisitData(isManualCheckIn = false) {
+      if (TRACKER_ENDPOINT === "YOUR_GOOGLE_APPS_SCRIPT_URL") return;
+
+      const nameInput = document.getElementById("visitorName").value.trim();
+      const statusEl = document.getElementById("statusMsg");
+
+      const payload = {
+        visitorName: isManualCheckIn && nameInput ? nameInput : "Anonymous Page Load",
+        location: cachedGeo.location,
+        ip: cachedGeo.ip,
+        device: navigator.userAgent,
+        referrer: document.referrer || "Direct Link"
+      };
+
+      try {
+        await fetch(TRACKER_ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (isManualCheckIn) {
+          statusEl.textContent = "Thank you! Your visit has been recorded.";
+          document.getElementById("visitorName").value = "";
+        }
+      } catch (error) {
+        if (isManualCheckIn) {
+          statusEl.textContent = "Could not record check-in.";
+        }
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      await getGeoInfo();
+      sendVisitData(false);
+    });
+  </script>
+</body>
+</html>
