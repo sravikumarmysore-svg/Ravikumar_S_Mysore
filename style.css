@@ -216,8 +216,8 @@ li {
 .metric strong {
   display: block;
   color: var(--blue);
-  font-size: 1.8rem;
-  line-height: 1.2;
+  font-size: 1.6rem;
+  line-height: 1.0;
 }
 
 .metric span {
