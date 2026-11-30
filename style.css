@@ -454,3 +454,14 @@ footer p {
   border-radius: 4px;
   vertical-align: middle;
 }
+
+
+.clean-list {
+  margin: 8px 0 0 18px;
+  padding: 0;
+  line-height: 1.5;
+}
+.clean-list li {
+  margin-bottom: 6px;
+}
+
