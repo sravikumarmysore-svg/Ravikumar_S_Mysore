@@ -30,14 +30,8 @@
 <a class="btn outline" href="https://www.naukri.com/mnj/dashboard/" target="_blank" rel="noopener">Naukri Profile</a>
 <a class="btn outline" href="https://docs.google.com/document/d/1np3hQvXx_bkqiTauw7m9YT7KX_G30lXp/edit" target="_blank" rel="noopener">View Document</a>
 
-<!-- 
-<button type="button" class="btn btn-print" onclick="window.print()">
-Save as PDF / Print
-</button>
--->
-<button onclick="window.print()" class="no-print" style="padding: 8px 14px; cursor: pointer;">
-Print / Save as PDF
-</button>
+<!--- Print Button ---->
+<button type="button" class="btn outline no-print" onclick="window.print()">Print / Save as PDF</button>
 
 </div>
 </div>
@@ -289,19 +283,19 @@ Hands-on SAP user and planning-process resource with exposure to SAP ECC and SAP
 9. EDUCATION
 ========================================= -->
 <section id="education">
-<h2>Education</h2>
+<h3>Education</h3>
 <div class="education-grid">
 
 <div class="edu-card">
-<h3>Bachelor of Commerce (B.Com.)</h3>
-<p class="Institution">Karnataka State Open University, Mysore</p>
-<p class="Year">Completed: November 2012 (Degree Awarded: May 2014)</p>
+<h4>Bachelor of Commerce (B.Com.)</h4>
+<p class="institution">Karnataka State Open University, Mysore</p>
+<p class="year">Completed: November 2012 (Degree Awarded: May 2014)</p>
 </div>
 
 <div class="edu-card">
-<h3>Pre-University Course (PUC)</h3>
-<p class="Institution">Department of Pre-University Education, Karnataka</p>
-<p class="Year">Completed: May 2004 (April 2004 Examination)</p>
+<h4>Pre-University Course (PUC)</h4>
+<p class="institution">Department of Pre-University Education, Karnataka</p>
+<p class="year">Completed: May 2004 (April 2004 Examination)</p>
 </div>
 
 </div>
@@ -310,21 +304,19 @@ Hands-on SAP user and planning-process resource with exposure to SAP ECC and SAP
 <!-- =========================================
 10. CERTIFICATIONS & SPECIALIZED TRAINING
 ========================================= -->
-
-<section id="certifications" class="section">
-<div class="container">
-<h2>Certifications &amp; Specialized Training</h2>
+<section id="certifications">
+<h3>Certifications &amp; Specialized Training</h3>
 <div class="grid-2">
 
 <div class="card">
-<h3>MBA &ndash; Data Analytics Program <span class="badge">(Vocational Certification)</span></h3>
+<h4>MBA &ndash; Data Analytics Program <span class="badge">Vocational Certification</span></h4>
 <p class="subtitle">Daksha University of Vocational and Life Skill Education (2019 &ndash; 2021)</p>
 <p class="meta">Reg. under Govt. of Karnataka Education Trust Act &bull; Conferred March 2022 &bull; First Class</p>
 <p>Focused on production data analysis, demand and inventory forecasting, MIS reporting, and KPI dashboards.</p>
 </div>
 
 <div class="card">
-<h3>SAP S/4HANA, Analytics &amp; Digital Manufacturing</h3>
+<h4>SAP S/4HANA, Analytics &amp; Digital Manufacturing</h4>
 <p class="subtitle">SAP Learning, TechVidya &amp; LinkedIn Learning (2022 &ndash; 2026)</p>
 <ul class="clean-list">
 <li><strong>SAP S/4HANA &amp; ERP (2026):</strong> Cloud Public Edition Manufacturing (PP), Cross-Application Sales &amp; Procurement, Master Data Integration (MDI), Cloud Onboarding, and Aerospace &amp; Defense Industry.</li>
@@ -333,7 +325,6 @@ Hands-on SAP user and planning-process resource with exposure to SAP ECC and SAP
 </ul>
 </div>
 
-</div>
 </div>
 </section>
 
@@ -362,6 +353,10 @@ Hands-on SAP user and planning-process resource with exposure to SAP ECC and SAP
 <p>&copy; <span id="year">2026</span> Ravi Kumar S. | Professional Portfolio</p>
 </div>
 </footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 
 </body>
 </html>
