@@ -243,7 +243,7 @@ li {
 }
 
 /* =========================================
-   7. CAREER JOURNEY & PROJECTS
+   7. CAREER JOURNEY, EXPERIENCE CARDS & PROJECTS
    ========================================= */
 .role {
   border-left: 3px solid #83bacb;
@@ -257,24 +257,44 @@ li {
   font-weight: 650;
 }
 
-/* =========================================
-   10. CONTACT CALLOUT & FOOTER
-   ========================================= */
-.callout {
-  background: #f0f6f9;
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.experience-card {
+  background-color: #f8fbfd;
+  border: 1px solid var(--line);
   border-radius: 9px;
-  padding: 16px;
+  padding: 18px;
 }
 
-footer {
-  background: var(--navy);
-  color: #dbe7ed;
-  padding: 28px 0;
-  text-align: center;
+.experience-content {
+  border-left: 3px solid #83bacb;
+  padding-left: 14px;
 }
 
-footer p {
-  color: #dbe7ed;
+.experience-date {
+  font-size: .85rem;
+  font-weight: 650;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.experience-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 8px 0;
+}
+
+.experience-desc {
+  font-size: .95rem;
+  color: #344250;
+  line-height: 1.55;
+  margin: 0;
 }
 
 /* =========================================
@@ -313,7 +333,7 @@ footer p {
 }
 
 /* =========================================
-   9. CERTIFICATIONS & SPECIALIZED TRAINING
+   9. CERTIFICATIONS & SYSTEMS CARDS
    ========================================= */
 .grid-2 {
   display: grid;
@@ -416,7 +436,8 @@ footer p {
 
   .grid,
   .education-grid,
-  .grid-2 {
+  .grid-2,
+  .experience-grid {
     grid-template-columns: 1fr;
   }
 
@@ -483,15 +504,21 @@ footer p {
     gap: 8px !important;
   }
 
-  .grid, .education-grid, .grid-2 {
+  .grid, .education-grid, .grid-2, .experience-grid {
     display: grid !important;
     grid-template-columns: repeat(2, 1fr) !important;
     gap: 10px !important;
+    margin-top: 8px !important;
   }
 
-  .metric, .edu-card, .card, .callout {
+  .metric, .edu-card, .card, .callout, .experience-card {
     border: 1px solid #ccc !important;
     padding: 8px !important;
+  }
+
+  .experience-content {
+    border-left: 2px solid #555 !important;
+    padding-left: 10px !important;
   }
 
   h1 { font-size: 16pt !important; margin: 0 0 2px 0 !important; }
@@ -504,7 +531,7 @@ footer p {
     break-after: avoid;
     page-break-after: avoid;
   }
-  h4 {
+  h4, .experience-title {
     font-size: 10pt !important;
     margin: 0 0 2px 0 !important;
     break-after: avoid;
@@ -520,7 +547,7 @@ footer p {
     margin: 8px 0 !important;
   }
 
-  .role, .edu-card, .card, .metric, .callout {
+  .role, .edu-card, .card, .metric, .callout, .experience-card {
     break-inside: avoid;
     page-break-inside: avoid;
   }
@@ -533,56 +560,5 @@ footer p {
 
   a {
     text-decoration: none !important;
-  }
-}
-
-/* 2-Column Grid Container */
-.experience-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  margin-top: 20px;
-}
-
-/* Individual Experience Card */
-.experience-card {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-}
-
-/* Left Accent Border Wrapper */
-.experience-content {
-  border-left: 3px solid #6b9ac4; /* Matches the blue-teal accent line */
-  padding-left: 16px;
-}
-
-.experience-date {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #4a5568;
-  margin-bottom: 6px;
-}
-
-.experience-title {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #1a202c;
-  margin: 0 0 10px 0;
-}
-
-.experience-desc {
-  font-size: 0.95rem;
-  color: #2d3748;
-  line-height: 1.5;
-  margin: 0;
-}
-
-/* Stack into 1 column on mobile screens */
-@media (max-width: 768px) {
-  .experience-grid {
-    grid-template-columns: 1fr;
   }
 }
