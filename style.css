@@ -451,12 +451,12 @@ footer p {
 }
 
 /* =========================================
-   12. PRINT / SAVE AS PDF STYLES (3-PAGE FIT)
+   12. PRINT / SAVE AS PDF STYLES (2-PAGE FIT)
    ========================================= */
 @media print {
   @page {
     size: A4 portrait;
-    margin: 0.28in 0.32in;
+    margin: 0.25in 0.28in;
   }
 
   * {
@@ -467,98 +467,39 @@ footer p {
   }
 
   body {
-    font-size: 8pt !important;
-    line-height: 1.22 !important;
+    font-size: 7.6pt !important;
+    line-height: 1.18 !important;
     margin: 0 !important;
     padding: 0 !important;
     width: 100% !important;
   }
 
-  nav, footer, button, .btn, .actions, .no-print {
+  nav, footer, button, .btn, .actions, .no-print, .eyebrow {
     display: none !important;
   }
 
+  /* Compact Header */
   header {
-    padding: 0 0 6px 0 !important;
+    padding: 0 0 5px 0 !important;
     border-bottom: 1.5px solid #000 !important;
     margin-bottom: 6px !important;
   }
 
   .profile-section {
-    gap: 14px !important;
+    gap: 12px !important;
+    align-items: flex-start !important;
   }
 
   .profile-photo {
-    width: 65px !important;
-    height: 80px !important;
+    width: 58px !important;
+    height: 70px !important;
     border: 1px solid #999 !important;
   }
 
-  .eyebrow {
-    font-size: 7pt !important;
-    letter-spacing: 0.08em !important;
-  }
-
-  .intro {
-    font-size: 7.8pt !important;
-    margin: 2px 0 0 0 !important;
-  }
-
-  .wrap, section, main {
-    padding: 0 !important;
-    margin: 0 0 6px 0 !important;
-    max-width: 100% !important;
-    width: 100% !important;
-    border: none !important;
-  }
-
-  #results .grid {
-    display: grid !important;
-    grid-template-columns: repeat(3, 1fr) !important;
-    gap: 5px !important;
-  }
-
-  .grid, .education-grid, .grid-2, .experience-grid {
-    display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 6px !important;
-    margin-top: 4px !important;
-  }
-
-  .metric, .edu-card, .card, .callout, .experience-card {
-    border: 1px solid #ccc !important;
-    padding: 5px 7px !important;
-  }
-
-  .metric strong {
-    font-size: 11pt !important;
-    line-height: 1.1 !important;
-  }
-
-  .metric span {
-    font-size: 7.2pt !important;
-    line-height: 1.15 !important;
-    display: block !important;
-  }
-
-  .experience-content {
-    border-left: 2px solid #555 !important;
-    padding-left: 7px !important;
-  }
-
-  .experience-date, .role .date, .card .subtitle, .card .meta, .edu-card .institution, .edu-card .year {
-    font-size: 7.4pt !important;
-    margin: 0 0 2px 0 !important;
-  }
-
-  .experience-desc, .clean-list {
-    font-size: 7.6pt !important;
-    line-height: 1.2 !important;
-  }
-
   h1 {
-    font-size: 14pt !important;
-    margin: 1px 0 2px 0 !important;
+    font-size: 13.5pt !important;
+    margin: 0 0 1px 0 !important;
+    line-height: 1.1 !important;
   }
 
   header h2 {
@@ -567,9 +508,24 @@ footer p {
     border: none !important;
   }
 
+  .intro {
+    font-size: 7.6pt !important;
+    line-height: 1.18 !important;
+    max-width: 100% !important;
+  }
+
+  /* Tight Section & Wrapper Spacing */
+  .wrap, section, main {
+    padding: 0 !important;
+    margin: 0 0 5px 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    border: none !important;
+  }
+
   h3 {
-    font-size: 9.5pt !important;
-    margin: 6px 0 4px 0 !important;
+    font-size: 9.2pt !important;
+    margin: 5px 0 3px 0 !important;
     border-bottom: 1px solid #333 !important;
     padding-bottom: 1px !important;
     break-after: avoid;
@@ -577,62 +533,135 @@ footer p {
   }
 
   h4, .experience-title {
-    font-size: 8.5pt !important;
-    margin: 0 0 2px 0 !important;
+    font-size: 8.2pt !important;
+    margin: 0 0 1px 0 !important;
     break-after: avoid;
     page-break-after: avoid;
   }
 
   p, li {
-    margin: 0 0 2px 0 !important;
+    margin: 0 0 1.5px 0 !important;
+    font-size: 7.5pt !important;
+    line-height: 1.16 !important;
   }
 
   ul {
-    padding-left: 14px !important;
-    margin: 2px 0 !important;
+    padding-left: 13px !important;
+    margin: 1px 0 !important;
   }
 
-  .role {
-    border-left: 2px solid #555 !important;
-    padding: 0 0 0 8px !important;
-    margin: 5px 0 !important;
-    break-inside: auto !important;
-    page-break-inside: auto !important;
+  /* Compact 6-Metric Grid */
+  #results .grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 4px !important;
   }
 
-  .edu-card, .card, .metric, .callout, .experience-card {
+  #results .muted {
+    display: none !important; /* Saves 1 line; context is already inside cards */
+  }
+
+  .metric {
+    border: 1px solid #bbb !important;
+    padding: 3px 6px !important;
+    border-radius: 4px !important;
+  }
+
+  .metric strong {
+    font-size: 9.5pt !important;
+    line-height: 1.1 !important;
+  }
+
+  .metric span {
+    font-size: 6.8pt !important;
+    line-height: 1.12 !important;
+    display: block !important;
+  }
+
+  /* 2-Column Grids for Cards & Projects */
+  .grid, .education-grid, .grid-2, .experience-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 5px !important;
+    margin-top: 3px !important;
+  }
+
+  #projects {
+    display: block !important;
+  }
+
+  .edu-card, .card, .experience-card {
+    border: 1px solid #ccc !important;
+    padding: 4px 6px !important;
+    border-radius: 4px !important;
     break-inside: avoid;
     page-break-inside: avoid;
   }
 
+  .experience-content {
+    border-left: 2px solid #555 !important;
+    padding-left: 6px !important;
+  }
+
+  .experience-date, .role .date, .card .subtitle, .card .meta, .edu-card .institution, .edu-card .year {
+    font-size: 7pt !important;
+    margin: 0 0 1px 0 !important;
+  }
+
+  .experience-desc, .clean-list, .clean-list li {
+    font-size: 7.2pt !important;
+    line-height: 1.14 !important;
+    margin: 0 0 1px 0 !important;
+  }
+
+  .clean-list {
+    margin-left: 12px !important;
+  }
+
+  /* Allow long roles to flow naturally across page 1 -> 2 without huge whitespace */
+  .role {
+    border-left: 2px solid #555 !important;
+    padding: 0 0 0 8px !important;
+    margin: 4px 0 !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  .role li {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Compact Expertise Chips */
   .chips {
-    gap: 4px !important;
+    gap: 3px !important;
   }
 
   .chip {
     border: 1px solid #bbb !important;
     padding: 1px 5px !important;
-    font-size: 7.2pt !important;
+    font-size: 6.9pt !important;
     border-radius: 3px !important;
   }
 
-  .badge {
-    font-size: 6.8pt !important;
-    padding: 1px 4px !important;
-    border: 1px solid #bbb !important;
+  /* Inline Contact Bar at Bottom */
+  .callout {
+    border: 1px solid #ccc !important;
+    padding: 4px 8px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 4px 14px !important;
   }
 
-  #contact .callout {
-    display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 2px 12px !important;
+  .callout p {
+    margin: 0 !important;
+    font-size: 7.3pt !important;
   }
 
   a {
     text-decoration: none !important;
   }
 }
-
   a {
     text-decoration: none !important;
   }
